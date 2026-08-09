@@ -1,0 +1,115 @@
+
+<div class="page-container">
+
+  <!-- Hero Banner -->
+  <div class="hero">
+    <h1>Find Your Perfect Curtains</h1>
+    <p>Thousands of styles for every room & budget</p>
+  </div>
+
+  <div class="content-layout">
+
+    <!-- ── FILTER SIDEBAR ── -->
+    <aside class="filter-sidebar">
+      <div class="filter-header">
+        <h3><mat-icon>tune</mat-icon> Filters</h3>
+        <button mat-button color="warn" (click)="clearFilters()">Clear All</button>
+      </div>
+
+      <form [formGroup]="filterForm">
+
+        <!-- Search by name -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Search</mat-label>
+          <input matInput formControlName="name" placeholder="e.g. Blackout curtain">
+          <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+
+        <!-- Color -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Color</mat-label>
+          <mat-select formControlName="color">
+            <mat-option value="">All Colors</mat-option>
+            <mat-option *ngFor="let c of colors" [value]="c">{{ c }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <!-- Material -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Material</mat-label>
+          <mat-select formControlName="material">
+            <mat-option value="">All Materials</mat-option>
+            <mat-option *ngFor="let m of materials" [value]="m">{{ m }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <!-- Price Range -->
+        <div class="price-range">
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>Min ₹</mat-label>
+            <input matInput type="number" formControlName="minPrice">
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>Max ₹</mat-label>
+            <input matInput type="number" formControlName="maxPrice">
+          </mat-form-field>
+        </div>
+
+        <!-- Sort -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Sort By</mat-label>
+          <mat-select formControlName="sort">
+            <mat-option *ngFor="let s of sortOptions" [value]="s.value">{{ s.label }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" class="full-width apply-btn"
+                (click)="applyFilters()">
+          Apply Filters
+        </button>
+      </form>
+    </aside>
+
+    <!-- ── PRODUCT GRID ── -->
+    <main class="product-area">
+
+      <!-- Result count -->
+      <div class="result-bar" *ngIf="!isLoading">
+        <span>{{ totalProducts }} products found</span>
+      </div>
+
+      <!-- Loading Spinner -->
+      <div class="spinner-container" *ngIf="isLoading">
+        <mat-spinner diameter="48"></mat-spinner>
+        <p>Loading curtains...</p>
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state" *ngIf="!isLoading && products.length === 0">
+        <span style="font-size:64px">🔍</span>
+        <h3>No products found</h3>
+        <p>Try adjusting your filters</p>
+        <button mat-raised-button (click)="clearFilters()">Clear Filters</button>
+      </div>
+
+      <!-- Product Grid -->
+      <div class="product-grid" *ngIf="!isLoading && products.length > 0">
+        <app-product-card
+          *ngFor="let product of products"
+          [product]="product">
+        </app-product-card>
+      </div>
+
+      <!-- Pagination -->
+      <mat-paginator
+        *ngIf="totalProducts > pageSize"
+        [length]="totalProducts"
+        [pageSize]="pageSize"
+        [pageSizeOptions]="[8, 12, 24]"
+        (page)="onPageChange($event)"
+        showFirstLastButtons>
+      </mat-paginator>
+
+    </main>
+  </div>
+</div>

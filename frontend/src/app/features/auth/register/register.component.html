@@ -1,0 +1,121 @@
+<div class="auth-container">
+  <div class="auth-card">
+
+    <!-- Brand -->
+    <div class="brand">
+      <span class="brand-icon">🪟</span>
+      <h1 class="brand-name">PardaHouse</h1>
+      <p class="brand-tagline">Premium Curtains & Drapes</p>
+    </div>
+
+    <h2 class="form-title">Create Account</h2>
+    <p class="form-subtitle">Fill in your details to get started</p>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+      <!-- Row 1: Name + Email -->
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Full Name</mat-label>
+          <input matInput formControlName="name" placeholder="John Doe">
+          <mat-icon matPrefix>person</mat-icon>
+          <mat-error *ngIf="name?.hasError('required')">Name is required</mat-error>
+          <mat-error *ngIf="name?.hasError('minlength')">Minimum 3 characters</mat-error>
+          <mat-error *ngIf="name?.hasError('maxlength')">Maximum 50 characters</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email Address</mat-label>
+          <input matInput type="email" formControlName="email" placeholder="you@example.com">
+          <mat-icon matPrefix>email</mat-icon>
+          <mat-error *ngIf="email?.hasError('required')">Email is required</mat-error>
+          <mat-error *ngIf="email?.hasError('email')">Enter a valid email</mat-error>
+        </mat-form-field>
+      </div>
+
+      <!-- Row 2: Password + Phone -->
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Password</mat-label>
+          <input matInput
+                 [type]="hidePassword ? 'password' : 'text'"
+                 formControlName="password">
+          <mat-icon matPrefix>lock</mat-icon>
+          <button mat-icon-button matSuffix type="button"
+                  (click)="hidePassword = !hidePassword">
+            <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          <mat-error *ngIf="password?.hasError('required')">Password is required</mat-error>
+          <mat-error *ngIf="password?.hasError('minlength')">Minimum 6 characters</mat-error>
+          <mat-error *ngIf="password?.hasError('maxlength')">Maximum 20 characters</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Phone Number</mat-label>
+          <input matInput formControlName="number"
+                 placeholder="9876543210" maxlength="10">
+          <mat-icon matPrefix>phone</mat-icon>
+          <mat-hint>10-digit number starting with 6, 7, 8 or 9</mat-hint>
+          <mat-error *ngIf="number?.hasError('required')">Phone number is required</mat-error>
+          <mat-error *ngIf="number?.hasError('pattern')">
+            Enter a valid 10-digit Indian mobile number
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <!-- Row 3: Age + Gender -->
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Age</mat-label>
+          <input matInput type="number" formControlName="age"
+                 placeholder="25" min="18" max="100">
+          <mat-icon matPrefix>cake</mat-icon>
+          <mat-error *ngIf="age?.hasError('required')">Age is required</mat-error>
+          <mat-error *ngIf="age?.hasError('min')">Must be at least 18</mat-error>
+          <mat-error *ngIf="age?.hasError('max')">Must be 100 or below</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Gender</mat-label>
+          <mat-select formControlName="gender">
+            <mat-option *ngFor="let g of genderOptions" [value]="g.value">
+              {{ g.label }}
+            </mat-option>
+          </mat-select>
+          <mat-icon matPrefix>wc</mat-icon>
+          <mat-error *ngIf="gender?.hasError('required')">Please select gender</mat-error>
+        </mat-form-field>
+      </div>
+
+      <!-- Row 4: Role (full width) -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>I want to...</mat-label>
+        <mat-select formControlName="role">
+          <mat-option *ngFor="let r of roleOptions" [value]="r.value">
+            {{ r.label }}
+          </mat-option>
+        </mat-select>
+        <mat-icon matPrefix>badge</mat-icon>
+        <mat-error *ngIf="role?.hasError('required')">Please select a role</mat-error>
+      </mat-form-field>
+
+      <!-- Submit -->
+      <button
+        mat-raised-button
+        color="primary"
+        class="full-width submit-btn"
+        type="submit"
+        [disabled]="registerForm.invalid || isLoading">
+        <mat-spinner diameter="20" *ngIf="isLoading"></mat-spinner>
+        <span *ngIf="!isLoading">Create Account</span>
+      </button>
+
+    </form>
+
+    <p class="switch-link">
+      Already have an account?
+      <a routerLink="/auth/login">Sign In</a>
+    </p>
+
+  </div>
+</div>

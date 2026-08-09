@@ -1,0 +1,53 @@
+<mat-card class="product-card">
+
+  <!-- Wishlist Button -->
+  <button mat-icon-button class="wishlist-btn" (click)="toggleWishlist()">
+    <mat-icon [class.wishlisted]="isWishlisted">
+      {{ isWishlisted ? 'favorite' : 'favorite_border' }}
+    </mat-icon>
+  </button>
+
+  <!-- Product Image -->
+  <a [routerLink]="['/products', product.id]">
+    <img
+      [src]="product.imageUrl || 'assets/curtain-placeholder.jpg'"
+      [alt]="product.name"
+      class="product-image"
+      (error)="onImageError($event)"
+    />
+  </a>
+
+  <mat-card-content class="card-content">
+    <!-- Color & Material chips -->
+    <div class="chips">
+      <span class="chip color-chip">{{ product.color }}</span>
+      <span class="chip material-chip">{{ product.material }}</span>
+    </div>
+
+    <!-- Name -->
+    <h3 class="product-name">
+      <a [routerLink]="['/products', product.id]">{{ product.name }}</a>
+    </h3>
+
+    <!-- Price -->
+    <div class="price-row">
+      <span class="price">₹{{ product.price | number:'1.0-0' }}</span>
+      <span class="stock" [class.low-stock]="product.stock < 10">
+        {{ product.stock > 0 ? (product.stock < 10 ? 'Only ' + product.stock + ' left' : 'In Stock') : 'Out of Stock' }}
+      </span>
+    </div>
+  </mat-card-content>
+
+  <!-- Add to Cart -->
+  <mat-card-actions class="card-actions">
+    <button
+      mat-raised-button
+      class="cart-btn"
+      (click)="addToCart()"
+      [disabled]="product.stock === 0">
+      <mat-icon>shopping_cart</mat-icon>
+      {{ product.stock === 0 ? 'Out of Stock' : 'Add to Cart' }}
+    </button>
+  </mat-card-actions>
+
+</mat-card>

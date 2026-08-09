@@ -1,0 +1,97 @@
+<mat-toolbar class="navbar">
+
+  <!-- Brand -->
+  <a routerLink="/home" class="brand">
+    <span class="brand-icon">🪟</span>
+    <span class="brand-name">PardaHouse</span>
+  </a>
+
+  <span class="spacer"></span>
+
+  <!-- NOT logged in -->
+  <ng-container *ngIf="!currentUser">
+    <a mat-button routerLink="/home" routerLinkActive="active-link">
+      <mat-icon>home</mat-icon>
+      <span class="link-text">Home</span>
+    </a>
+    <a mat-button routerLink="/auth/login" routerLinkActive="active-link">
+      <mat-icon>login</mat-icon>
+      <span class="link-text">Login</span>
+    </a>
+    <a mat-button routerLink="/auth/register" routerLinkActive="active-link">
+      <mat-icon>person_add</mat-icon>
+      <span class="link-text">Register</span>
+    </a>
+  </ng-container>
+
+  <!-- USER -->
+  <ng-container *ngIf="currentUser?.role === 'USER'">
+    <a mat-button routerLink="/home" routerLinkActive="active-link">
+      <mat-icon>home</mat-icon>
+      <span class="link-text">Home</span>
+    </a>
+    <a mat-button routerLink="/wishlist" routerLinkActive="active-link">
+      <mat-icon>favorite_border</mat-icon>
+      <span class="link-text">Wishlist</span>
+    </a>
+    <a mat-button routerLink="/orders" routerLinkActive="active-link">
+      <mat-icon>receipt_long</mat-icon>
+      <span class="link-text">Orders</span>
+    </a>
+  </ng-container>
+
+  <!-- RETAILER -->
+  <ng-container *ngIf="currentUser?.role === 'RETAILER'">
+    <a mat-button routerLink="/home" routerLinkActive="active-link">
+      <mat-icon>home</mat-icon>
+      <span class="link-text">Home</span>
+    </a>
+    <a mat-button routerLink="/retailer/dashboard" routerLinkActive="active-link">
+      <mat-icon>dashboard</mat-icon>
+      <span class="link-text">Dashboard</span>
+    </a>
+  </ng-container>
+
+  <!-- ADMIN -->
+  <ng-container *ngIf="currentUser?.role === 'ADMIN'">
+    <a mat-button routerLink="/home" routerLinkActive="active-link">
+      <mat-icon>home</mat-icon>
+      <span class="link-text">Home</span>
+    </a>
+    <a mat-button routerLink="/admin/dashboard" routerLinkActive="active-link">
+      <mat-icon>admin_panel_settings</mat-icon>
+      <span class="link-text">Admin</span>
+    </a>
+  </ng-container>
+
+  <!-- Cart (USER only) -->
+  <a mat-icon-button routerLink="/cart" *ngIf="currentUser?.role === 'USER'" class="cart-btn">
+    <mat-icon
+      [matBadge]="cartCount > 0 ? cartCount : null"
+      matBadgeColor="warn"
+      matBadgeSize="small">
+      shopping_cart
+    </mat-icon>
+  </a>
+
+  <!-- Profile menu (logged in) -->
+  <button mat-icon-button [matMenuTriggerFor]="userMenu" *ngIf="currentUser" class="profile-btn">
+    <mat-icon>account_circle</mat-icon>
+  </button>
+
+  <mat-menu #userMenu="matMenu" class="profile-menu">
+    <div class="menu-header" (click)="$event.stopPropagation()">
+      <div class="menu-avatar">{{ currentUser?.name?.charAt(0)?.toUpperCase() }}</div>
+      <div>
+        <div class="menu-name">{{ currentUser?.name }}</div>
+        <div class="menu-email">{{ currentUser?.email }}</div>
+      </div>
+    </div>
+    <mat-divider></mat-divider>
+    <button mat-menu-item (click)="logout()">
+      <mat-icon>logout</mat-icon>
+      <span>Logout</span>
+    </button>
+  </mat-menu>
+
+</mat-toolbar>
